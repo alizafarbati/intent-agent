@@ -1,16 +1,16 @@
-import { auth0 } from "@/lib/auth0/client";
+﻿import { auth0 } from "@/lib/auth0/client";
 import { NextRequest, NextResponse } from "next/server";
 
 const DEMO_MODE = process.env.DEMO_MODE === "true";
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   let response = NextResponse.next();
 
   if (!DEMO_MODE && auth0) {
     try {
       response = await auth0.middleware(req);
     } catch (e) {
-      console.warn("⚠️ Auth0 middleware failed:", e);
+      console.warn("âš ï¸ Auth0 middleware failed:", e);
     }
   }
 
