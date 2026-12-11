@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import IntentPanel from "./IntentPanel";
@@ -24,24 +24,24 @@ interface Props {
 type SideView = "intent" | "permissions" | "connections";
 
 const suggestions = [
-  { icon: "📧", text: "Search my Gmail for recent emails", label: "Gmail", desc: "Recent emails" },
-  { icon: "📅", text: "Show my calendar events for today", label: "Calendar", desc: "Today&apos;s events" },
-  { icon: "🐙", text: "List my GitHub repositories", label: "GitHub", desc: "My repos" },
-  { icon: "💬", text: "List my Slack channels", label: "Slack", desc: "My channels" },
+  { icon: "ðŸ“§", text: "Search my Gmail for recent emails", label: "Gmail", desc: "Recent emails" },
+  { icon: "ðŸ“…", text: "Show my calendar events for today", label: "Calendar", desc: "Today&apos;s events" },
+  { icon: "ðŸ™", text: "List my GitHub repositories", label: "GitHub", desc: "My repos" },
+  { icon: "ðŸ’¬", text: "List my Slack channels", label: "Slack", desc: "My channels" },
 ];
 
 const toolMeta: Record<string, { icon: string; label: string; action: string }> = {
-  search_gmail: { icon: "📧", label: "Gmail", action: "Searched" },
-  read_gmail: { icon: "📧", label: "Gmail", action: "Read" },
-  get_calendar: { icon: "📅", label: "Calendar", action: "Checked" },
-  list_github: { icon: "🐙", label: "GitHub", action: "Listed" },
-  github_search: { icon: "🐙", label: "GitHub", action: "Searched" },
-  github_issues: { icon: "🐙", label: "GitHub", action: "Issues" },
-  list_slack: { icon: "💬", label: "Slack", action: "Listed" },
-  slack_messages: { icon: "💬", label: "Slack", action: "Messages" },
-  send_email: { icon: "📤", label: "Gmail", action: "Sent" },
-  create_issue: { icon: "📝", label: "GitHub", action: "Created issue" },
-  post_slack: { icon: "📢", label: "Slack", action: "Posted" },
+  search_gmail: { icon: "ðŸ“§", label: "Gmail", action: "Searched" },
+  read_gmail: { icon: "ðŸ“§", label: "Gmail", action: "Read" },
+  get_calendar: { icon: "ðŸ“…", label: "Calendar", action: "Checked" },
+  list_github: { icon: "ðŸ™", label: "GitHub", action: "Listed" },
+  github_search: { icon: "ðŸ™", label: "GitHub", action: "Searched" },
+  github_issues: { icon: "ðŸ™", label: "GitHub", action: "Issues" },
+  list_slack: { icon: "ðŸ’¬", label: "Slack", action: "Listed" },
+  slack_messages: { icon: "ðŸ’¬", label: "Slack", action: "Messages" },
+  send_email: { icon: "ðŸ“¤", label: "Gmail", action: "Sent" },
+  create_issue: { icon: "ðŸ“", label: "GitHub", action: "Created issue" },
+  post_slack: { icon: "ðŸ“¢", label: "Slack", action: "Posted" },
 };
 
 export default function ChatWindow({ user }: Props) {
@@ -149,8 +149,8 @@ export default function ChatWindow({ user }: Props) {
     { key: "Escape", ctrl: false, action: () => { if (showSidePanel) setShowSidePanel(false); else if (input) setInput(""); }, description: "Close panels" },
     { key: "/", ctrl: true, action: () => { inputRef.current?.focus(); }, description: "Focus input" },
     { key: "N", ctrl: true, action: () => { if (messages.length > 0) { setMessages([]); setError(null); addToast("New conversation started", "info"); } }, description: "New conversation" },
-    { key: "D", ctrl: true, action: () => { window.location.href = "/dashboard"; }, description: "Go to dashboard" },
-    { key: "H", ctrl: true, action: () => { window.location.href = "/history"; }, description: "Go to history" },
+    { key: "D", ctrl: true, action: () => { window.location.assign("/dashboard"); }, description: "Go to dashboard" },
+    { key: "H", ctrl: true, action: () => { window.location.assign("/history"); }, description: "Go to history" },
   ]);
 
   useEffect(() => {
@@ -475,7 +475,7 @@ export default function ChatWindow({ user }: Props) {
       id: "google",
       name: "Google",
       connection: "google-oauth2",
-      icon: "📧",
+      icon: "ðŸ“§",
       description: "Access Gmail and Google Calendar",
       scopes: ["gmail.readonly", "gmail.send", "calendar.readonly"],
       connected: connectedAccounts["google-oauth2"],
@@ -485,7 +485,7 @@ export default function ChatWindow({ user }: Props) {
       id: "github",
       name: "GitHub",
       connection: "github",
-      icon: "🐙",
+      icon: "ðŸ™",
       description: "Access repositories and issues",
       scopes: ["public_repo", "repo", "read:user"],
       connected: connectedAccounts.github,
@@ -495,7 +495,7 @@ export default function ChatWindow({ user }: Props) {
       id: "slack",
       name: "Slack",
       connection: "sign-in-with-slack",
-      icon: "💬",
+      icon: "ðŸ’¬",
       description: "Access channels and messages",
       scopes: ["channels:read", "chat:write", "users:read"],
       connected: connectedAccounts["sign-in-with-slack"],
@@ -505,7 +505,7 @@ export default function ChatWindow({ user }: Props) {
       id: "microsoft",
       name: "Microsoft",
       connection: "windowslive",
-      icon: "🪟",
+      icon: "ðŸªŸ",
       description: "Access Outlook and Calendar",
       scopes: ["Mail.Read", "Mail.Send", "Calendars.Read"],
       connected: connectedAccounts.windowslive,
@@ -627,7 +627,7 @@ export default function ChatWindow({ user }: Props) {
                 >
                   <div className={`max-w-[88%] ${msg.role === "user" ? "msg-user px-4 py-2.5" : "msg-assistant px-4 py-3"}`}>
                     {msg.toolCalls?.map((tc, i) => {
-                      const meta = toolMeta[tc.name] || { icon: "🔧", label: tc.name, action: "Called" };
+                      const meta = toolMeta[tc.name] || { icon: "ðŸ”§", label: tc.name, action: "Called" };
                       const items = parseOutput(tc.output);
                       const readEmail = tc.name === "read_gmail" ? formatReadEmail(tc.output) : null;
 
@@ -652,7 +652,7 @@ export default function ChatWindow({ user }: Props) {
                             <ul className="text-xs text-[color:var(--text)]/90 space-y-1 list-none">
                               {items.map((item, j) => (
                                 <li key={j} className="flex items-start gap-2">
-                                  <span className="text-cyan-500 mt-0.5" aria-hidden="true">•</span>
+                                  <span className="text-cyan-500 mt-0.5" aria-hidden="true">â€¢</span>
                                   <span className="leading-relaxed">{formatItemPreview(item)}</span>
                                 </li>
                               ))}
